@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="obuv.Views.MainWindow"
+        Title="ООО «Обувь»" Width="1200" Height="700"
+        Background="{StaticResource PrimaryBg}"
+        Icon="/Assets/logo.png">
+    <Grid RowDefinitions="Auto, *">
+        
+        <!-- Верхняя панель навигации -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBg}" Padding="15">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Image Source="/Assets/logo.png" Width="40" Height="40" Stretch="Uniform" Margin="0,0,15,0"/>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Name="BackButton" Click="BackButton_OnClick" Content="Назад" IsVisible="False" Margin="0,0,15,0" Background="{StaticResource AccentColor}"/>
+                    <TextBlock Name="TitleTextBlock" Text="Авторизация" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Foreground="{StaticResource AccentColor}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Name="UsernameTextBlock" Text="Гость" VerticalAlignment="Center" FontSize="16" Margin="0,0,15,0"/>
+                    <Button Name="ExitButton" Click="ExitButton_OnClick" Content="Выход" IsVisible="False" Background="{StaticResource AccentColor}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Контейнер для страниц -->
+        <ContentControl Grid.Row="1" Name="MainContentControl" Margin="20"/>
+    </Grid>
+</Window>

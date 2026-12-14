@@ -1,0 +1,87 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:obuv.ViewModels"
+             xmlns:models="using:obuv.Models"
+             x:Class="obuv.Views.Controls.CatalogUC"
+             x:DataType="vm:MainWindowViewModel">
+    <Grid ColumnDefinitions="*, 350">
+        
+        <!-- Левая часть (Товары) -->
+        <Grid Grid.Column="0" RowDefinitions="Auto, *">
+            <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Поиск: " VerticalAlignment="Center" FontSize="16" FontWeight="Bold" Margin="0,0,10,0"/>
+                    <TextBox Text="{Binding SearchText}" Watermark="Введите название..." Width="300"/>
+                </StackPanel>
+                <TextBlock Text="{Binding Message}" Foreground="Green" FontWeight="Bold" Margin="0,10,0,0"/>
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="1">
+                <ItemsControl ItemsSource="{Binding Products}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:ProductDisplay">
+                            <Border Margin="0,0,10,10" Padding="10" CornerRadius="5" BorderBrush="#E0E0E0" BorderThickness="1"
+                                    Background="{Binding IsLowStock, Converter={x:Static vm:MainWindowViewModel.BoolToColorConverter}}">
+                                <Grid ColumnDefinitions="100, *, Auto, Auto">
+                                    <Border Width="80" Height="80" Background="#F0F0F0" CornerRadius="5" ClipToBounds="True">
+                                        <Image Source="{Binding ImageSource}" Stretch="Uniform"/>
+                                    </Border>
+                                    
+                                    <StackPanel Grid.Column="1" Margin="15,0">
+                                        <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding Manufacturer}" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="Размеры: " FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding SizesDisplay}"/>
+                                            <TextBlock Text=" | Остаток: " Margin="15,0,0,0" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding StockQty}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Column="2" Text="{Binding Price, StringFormat='{}{0:C}'}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource AccentColor}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                                    
+                                    <Button Grid.Column="3" Content="В корзину" Click="OnAddToCartClick" VerticalAlignment="Center" Padding="15,8" Background="{StaticResource AccentColor}" Foreground="White"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Правая часть (Корзина) -->
+        <Border Grid.Column="1" Background="{StaticResource SecondaryBg}" Padding="15" CornerRadius="8">
+            <Grid RowDefinitions="Auto, *, Auto, Auto">
+                <TextBlock Grid.Row="0" Text="Корзина" FontSize="22" FontWeight="Bold" Margin="0,0,0,10" Foreground="{StaticResource AccentColor}"/>
+                
+                <ListBox Grid.Row="1" ItemsSource="{Binding Cart}" Background="Transparent" BorderThickness="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,10" Padding="10" Background="White" CornerRadius="5" Width="280">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding Name}" FontWeight="Bold" TextWrapping="Wrap" FontSize="14"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="{Binding Quantity}" FontWeight="Bold" Foreground="{StaticResource AccentColor}"/>
+                                            <TextBlock Text=" шт. x "/>
+                                            <TextBlock Text="{Binding Price, StringFormat='{}{0:C}'}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding Total, StringFormat='{}{0:C}'}" FontWeight="Bold" VerticalAlignment="Bottom"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <Button Grid.Row="2" Content="Оформить заказ" Click="OnCheckoutClick" 
+                        Margin="0,10,0,0" Height="40" Background="{StaticResource AccentColor}" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                
+                <!-- Кнопка для перехода к заказам (только для менеджеров) -->
+                <Button Grid.Row="3" Content="Мои заказы" Click="OnOrdersClick" 
+                        Margin="0,10,0,0" Height="40" Background="{StaticResource AccentColor}" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        IsVisible="{Binding IsManager}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

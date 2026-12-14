@@ -1,0 +1,38 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="obuv.App"
+             RequestedThemeVariant="Light">
+    <Application.Styles>
+        <FluentTheme />
+        
+        <!-- ВОТ ЭТА СТРОКА ОБЯЗАТЕЛЬНА ДЛЯ РАБОТЫ DATAGRID -->
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+
+        <!-- Глобальный шрифт по методичке -->
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="Calibri" />
+            <Setter Property="Background" Value="#FFFFFF" />
+        </Style>
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="Calibri" />
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="FontFamily" Value="Calibri" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="FontFamily" Value="Calibri" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Background" Value="#70B2AF" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="CornerRadius" Value="5" />
+        </Style>
+    </Application.Styles>
+    
+    <Application.Resources>
+        <SolidColorBrush x:Key="PrimaryBg">#FFFFFF</SolidColorBrush>
+        <SolidColorBrush x:Key="SecondaryBg">#D2F6E7</SolidColorBrush>
+        <SolidColorBrush x:Key="AccentColor">#70B2AF</SolidColorBrush>
+        <SolidColorBrush x:Key="LowStockColor">#FF8080</SolidColorBrush>
+    </Application.Resources>
+</Application>

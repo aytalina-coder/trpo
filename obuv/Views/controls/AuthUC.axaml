@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="obuv.Views.Controls.AuthUC">
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel Spacing="15" Width="300">
+            <TextBlock Text="Вход в систему" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            
+            <TextBox Name="LoginTextBox" Watermark="Логин" FontSize="16"/>
+            <TextBox Name="PasswordTextBox" Watermark="Пароль" PasswordChar="*" FontSize="16"/>
+            
+            <Button Content="Войти" Click="LoginButton_OnClick" Height="40" HorizontalAlignment="Stretch" 
+                    HorizontalContentAlignment="Center" Background="{StaticResource AccentColor}" Foreground="White" FontSize="16"/>
+                    
+            <TextBlock Name="ErrorTextBlock" Foreground="Red" HorizontalAlignment="Center" IsVisible="False"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

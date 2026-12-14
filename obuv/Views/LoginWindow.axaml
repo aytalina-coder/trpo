@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:obuv.ViewModels"
+        x:Class="obuv.Views.LoginWindow"
+        x:DataType="vm:LoginViewModel"
+        Title="Авторизация - Чудо Обувь" Width="400" Height="500"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PrimaryBg}">
+    
+    <Grid RowDefinitions="Auto,*,Auto">
+        
+        <!-- Шапка с логотипом -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBg}" Padding="20">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+               <Image Source="/Assets/logo.png" Width="60" Height="60" Stretch="Uniform"/>
+                <TextBlock Text="Чудо Обувь" FontSize="28" FontWeight="Bold" VerticalAlignment="Center" Foreground="{StaticResource AccentColor}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Форма входа -->
+        <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="15" Width="280">
+            <TextBlock Text="Вход в систему" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            
+            <TextBlock Text="Логин:"/>
+            <TextBox Text="{Binding LoginInput}" Watermark="Введите ваш логин"/>
+            
+            <!-- Текст ошибки -->
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" FontSize="14" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <!-- Кнопка входа -->
+        <Button Grid.Row="2" Content="Войти" Command="{Binding LoginCommand}" 
+                Width="280" Height="45" Margin="0,0,0,40" HorizontalAlignment="Center"
+                Background="{StaticResource AccentColor}" Foreground="White"/>
+    </Grid>
+</Window>

@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:obuv.ViewModels"
+             xmlns:models="using:obuv.Models"
+             x:Class="obuv.Views.Controls.OrderUC"
+             x:DataType="vm:MainWindowViewModel">
+    
+    <Grid RowDefinitions="Auto, *, Auto">
+        
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="Список заказов" FontSize="20" FontWeight="Bold" Margin="10"/>
+
+        <!-- Список заказов -->
+        <ListBox Name="OrderListBox" Grid.Row="1" 
+                 ItemsSource="{Binding Orders}" 
+                 SelectionChanged="OrderListBox_OnSelectionChanged"
+                 Margin="10">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:OrderDisplay">
+                    <Border Margin="0,0,0,10" Padding="10" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="5">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="№ Заказа: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding OrderId}" FontWeight="Bold"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Клиент: "/>
+                                <TextBlock Text="{Binding ClientName}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Дата: "/>
+                                <TextBlock Text="{Binding OrderDate, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Сумма: "/>
+                                <TextBlock Text="{Binding TotalSum, StringFormat='{}{0:C}'}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Кнопки управления -->
+        <StackPanel Name="ButtonPanel" Grid.Row="2" Orientation="Horizontal" Margin="10">
+            <Button Name="AddButton" Click="AddButton_OnClick" Margin="0,0,10,0">Добавить</Button>
+            <Button Name="EditButton" Click="EditButton_OnClick" Margin="0,0,10,0">Изменить</Button>
+            <Button Name="DeleteButton" Click="DeleteButton_OnClick">Удалить</Button>
+        </StackPanel>
+    </Grid>
+</UserControl>
